@@ -118,10 +118,14 @@ task :node => :nvm do
   sh ". #{Dir.home}/.nvm/nvm.sh && nvm install --lts && nvm use --lts"
 end
 
-desc "make a workstation docker image"
+desc "make a workstation docker image (CONFIGS_REPO=/localrepo to clone from this local repo, or a git URL)"
 task :dockerize do
+  configs_repo = ENV['CONFIGS_REPO']
+  repo_args = configs_repo ? "--build-arg CONFIGS_REPO=#{configs_repo} " : ""
+  # label=disable lets the build read the mount under SELinux (Fedora)
+  repo_args += "-v #{Dir.pwd}:/localrepo:ro --security-opt label=disable " if configs_repo == '/localrepo'
   commit_hash = `git rev-parse HEAD`.strip.slice(0, 7)
-  sh "podman build --no-cache --progress=plain --build-arg COMMIT_HASH=#{commit_hash} -t haarcuba/workstation:#{commit_hash} ."
+  sh "podman build --no-cache --progress=plain --build-arg COMMIT_HASH=#{commit_hash} #{repo_args}-t haarcuba/workstation:#{commit_hash} ."
 end
 
 def random_hostname
@@ -129,11 +133,12 @@ def random_hostname
   "WorkStation-#{hex}"
 end
 
-desc "run a development workstation in a container"
+desc "run a development workstation in a container (IMAGE=... to run a specific image)"
 task :runws do
+  image = ENV.fetch('IMAGE', 'docker.io/haarcuba/workstation:latest')
   hostname = random_hostname
   puts "Starting container with hostname: #{hostname}"
-  sh "podman run --rm -it --userns=keep-id --name #{hostname} --hostname #{hostname} -v #{Dir.pwd}:/host docker.io/haarcuba/workstation:latest"
+  sh "podman run --rm -it --userns=keep-id --name #{hostname} --hostname #{hostname} -v #{Dir.pwd}:/host #{image}"
 end
 
 desc "run all tasks on a fresh machine"

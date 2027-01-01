@@ -21,6 +21,6 @@ Tasks are NOT idempotent.
 
 # NeoVIM
 
-After using `rake neovim`, fire up neovim with `nvim` and use `:PlugInstall` to install all plugins.
+After using `rake neovim`, fire up neovim with `nvim`. Plugins are managed by lazy.nvim and install automatically on first launch; use `:Lazy` to manage them.
 
 I recommend you setup an alias `alias vim=nvim`.

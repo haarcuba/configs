@@ -1,4 +1,4 @@
--- Key mappings (migrated from legacy.vim)
+-- Key mappings
 
 local map = vim.keymap.set
 

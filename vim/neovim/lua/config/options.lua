@@ -1,4 +1,4 @@
--- Vim options (migrated from legacy.vim)
+-- Vim options
 
 local opt = vim.opt
 

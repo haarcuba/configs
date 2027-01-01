@@ -1,5 +1,4 @@
 -- Plugin specifications for lazy.nvim
--- Migrated from vim-plug configuration
 
 return {
   -- Motion and editing
