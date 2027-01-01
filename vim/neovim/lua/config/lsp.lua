@@ -1,4 +1,4 @@
--- LSP configuration (migrated from config.lua)
+-- LSP configuration
 
 -- install: pip install python-lsp-server
 vim.lsp.config.pylsp = {

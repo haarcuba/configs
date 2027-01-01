@@ -40,5 +40,5 @@ CMD ["/bin/zsh"]
 
 RUN pipx install python-lsp-server
 RUN /usr/bin/zsh -c 'source ~/.zshrc && npm install -g typescript typescript-language-server'
-RUN ~/nvim-linux-x86_64/bin/nvim '+PlugInstall' '+qall'
+RUN ~/nvim-linux-x86_64/bin/nvim --headless '+Lazy! install' '+qall'
 RUN /usr/bin/zsh -c 'source ~/.zshrc && omz theme set dockerized'
