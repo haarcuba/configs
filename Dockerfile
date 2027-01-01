@@ -20,7 +20,14 @@ RUN groupmod -n me ubuntu && \
     echo 'me ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 USER me
 
-RUN git clone https://github.com/haarcuba/configs.git ~/configs
+# Where to clone the configs from: a git URL, or /localrepo.
+# /localrepo needs the repository mounted during the build, see `rake dockerize`:
+#   podman build -v "$PWD":/localrepo:ro --security-opt label=disable --build-arg CONFIGS_REPO=/localrepo .
+ARG CONFIGS_REPO=https://github.com/haarcuba/configs.git
+
+# the mounted repository belongs to another user, so git must be told to trust it
+RUN git config --global --add safe.directory /localrepo/.git && \
+    git clone "${CONFIGS_REPO}" ~/configs
 
 WORKDIR /home/me/configs
 
