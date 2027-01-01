@@ -22,7 +22,7 @@ def main():
     logging.info(f'current branch: {starting_branch}')
     temporary_branch = f'MASTER-DIFF-{uuid.uuid4()}'
     run(f'git checkout -b {temporary_branch}', silent=True)
-    run(f"git merge origin/master -m 'MATER-DIFF AUTOMERGE'", silent=True)
+    run("git merge origin/master -m 'MATER-DIFF AUTOMERGE'", silent=True)
     delegated_arguments = ' '.join(arguments)
     run(f'git diff --src-prefix= --dst-prefix= origin/master..HEAD {delegated_arguments}')
     run(f'git checkout {starting_branch}', silent=True)

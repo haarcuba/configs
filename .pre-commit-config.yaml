@@ -1,0 +1,53 @@
+# run with `pre-commit run --all-files`, or `githooks_setup` to run it on every push
+
+# third party files, kept as they came from upstream
+exclude: ^(vim/\.vim/|vim/\.vim_bundle/|zsh/completion\.zsh$|zsh/key-bindings\.zsh$)
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-symlinks
+      - id: check-executables-have-shebangs
+      - id: check-json
+      - id: check-yaml
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+        exclude: ^vim/neovim/nvim-linux-x86_64\.tar\.gz$
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        # real errors only, no style rules
+        args:
+          - --select=E9,F,W605
+          # meant to be pasted into a ptpython session, where top level await works
+          - --per-file-ignores=ptpython/async_embed.py:F704
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.12.0.1
+    hooks:
+      - id: shellcheck
+        # SC1090: sourced files live in the home directory
+        args: [--severity=warning, --exclude=SC1090]
+        exclude: ^bash/
+
+  - repo: local
+    hooks:
+      - id: zsh-syntax
+        name: zsh syntax
+        language: system
+        entry: sh -c 'for file in "$@"; do zsh -n "$file" || exit 1; done' --
+        files: (\.zsh|\.zsh-theme|\.zshrc)$
+      - id: ruby-syntax
+        name: ruby syntax
+        language: system
+        entry: sh -c 'for file in "$@"; do ruby -c "$file" > /dev/null || exit 1; done' --
+        types: [ruby]

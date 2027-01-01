@@ -17,11 +17,10 @@ def get_files(ref):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    files = get_files('HEAD') 
+    parser = argparse.ArgumentParser()  # noqa: F841
+    files = get_files('HEAD')  # noqa: F841 - for use in the IPython session
     import IPython
     IPython.embed()
 
 if __name__ == '__main__':
     main()
-

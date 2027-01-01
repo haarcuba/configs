@@ -122,4 +122,3 @@ bindkey -v
 
 source ~/key-bindings.zsh
 source ~/completion.zsh
-

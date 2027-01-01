@@ -12,7 +12,7 @@ def run(command, **kwargs):
 def pr_title(pr_number):
     process = run(f"gh pr view {pr_number}", stdout=subprocess.PIPE, text=True)
     lines = process.stdout.split('\n')
-    TITLE = re.compile('title:\s+(?P<title>.*)')
+    TITLE = re.compile(r'title:\s+(?P<title>.*)')
     match = TITLE.search(lines[0])
     return match.groupdict()['title']
 
