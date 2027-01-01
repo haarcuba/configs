@@ -57,6 +57,14 @@ function new-tmux-session {
     tmux new -c $DIRECTORY -s $upperCase -d
 }
 
+# run the workstation container, with the current directory mounted on /host
+function runws {
+    # hostnames allow only letters, digits and hyphens, up to 63 characters
+    local base=$(echo ${PWD:t} | tr -cs 'a-zA-Z0-9\n' '-' | sed 's/^-*//' | cut -c1-50 | sed 's/-*$//')
+    local name=${base:-root}-$(uuidgen -r | cut -c1-4)
+    docker run --rm -it --name $name --hostname $name -v "$PWD":/host docker.io/haarcuba/workstation:latest
+}
+
 function inLinked() {
     echo https://www.linkedin.com/in/yoavkl/
 }

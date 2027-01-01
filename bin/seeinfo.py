@@ -34,7 +34,7 @@ class EditInfo:
 
     def _decrypt(self):
         subprocess.check_call(f'gpg -o {self._working_file} -d {self._info_file}', shell=True, close_fds=True)
-    
+
     def _edit(self):
         subprocess.check_call(f'vim {self._working_file}', shell=True, close_fds=True)
 

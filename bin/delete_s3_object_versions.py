@@ -28,14 +28,14 @@ def delete_object_version(bucket_name, key, version_id):
 
 def delete_all_versions(bucket_name, dry_run=False):
     versions = list_object_versions(bucket_name)
-    
+
     # Delete object versions
     for version in versions.get("Versions", []):
         if dry_run:
             print(f"Would delete {version['Key']} (version {version['VersionId']})")
         else:
             delete_object_version(bucket_name, version["Key"], version["VersionId"])
-    
+
     # Delete delete markers
     for marker in versions.get("DeleteMarkers", []):
         if dry_run:
@@ -51,7 +51,7 @@ def main():
 
     if args.dry_run:
         print("Performing dry run. No objects will be deleted.")
-    
+
     delete_all_versions(args.bucket_name, args.dry_run)
 
 if __name__ == "__main__":

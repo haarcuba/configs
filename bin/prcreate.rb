@@ -19,4 +19,3 @@ exit(1) if ! ['yes', 'y' ].include?(answer)
 
 
 sh "gh pr create -t '#{pull_request_title}'"
-

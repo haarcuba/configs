@@ -1,8 +1,8 @@
+#!/usr/bin/env python
 import boto3
 import json
 import yaml
 import argparse
-import os
 
 def get_secret(secret_name, dumper):
    session = boto3.session.Session()
@@ -23,7 +23,7 @@ def main():
    parser = argparse.ArgumentParser(description='Fetch AWS secret and output as YAML')
    parser.add_argument('secret_name', help='Name of the secret to retrieve')
    parser.add_argument('--format', help='Output format (default: yaml)', default='yaml')
-   
+
    arguments = parser.parse_args()
    dumpers = {'yaml': yaml_dump, 'json': json_dump}
    dumper = dumpers[arguments.format]
