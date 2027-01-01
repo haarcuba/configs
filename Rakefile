@@ -133,11 +133,12 @@ def random_hostname
   "WorkStation-#{hex}"
 end
 
-desc "run a development workstation in a container"
+desc "run a development workstation in a container (IMAGE=... to run a specific image)"
 task :runws do
+  image = ENV.fetch('IMAGE', 'docker.io/haarcuba/workstation:latest')
   hostname = random_hostname
   puts "Starting container with hostname: #{hostname}"
-  sh "podman run --rm -it --userns=keep-id --name #{hostname} --hostname #{hostname} -v #{Dir.pwd}:/host docker.io/haarcuba/workstation:latest"
+  sh "podman run --rm -it --userns=keep-id --name #{hostname} --hostname #{hostname} -v #{Dir.pwd}:/host #{image}"
 end
 
 desc "run all tasks on a fresh machine"
